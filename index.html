@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voces que sanan</title>
+<meta name="claude:search" content="Sitio web en español llamado Voces que sanan: un espacio para leer historias anónimas, compartir la propia experiencia de forma confidencial, encontrar orientación y reflexionar sobre salud emocional. Diseño suave en tonos lila y ciruela, con tarjetas, historias de ejemplo y una sección para enviar la historia por correo. Parecido a un blog de bienestar o plataforma de apoyo emocional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF9FC; --surface:#FFFFFF; --mist:#EFE6F5; --lilac:#C9A6D8; --plum:#6B3F7D; --ink:#2B2233; --muted:#6C6275; --line:#E4D9EA;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1623;--surface:#261E2F;--mist:#32263E;--lilac:#B48CC6;--plum:#D7B4E6;--ink:#F3ECF7;--muted:#B5A9C0;--line:#3C2F49}}
+:root[data-theme="dark"]{--bg:#1C1623;--surface:#261E2F;--mist:#32263E;--lilac:#B48CC6;--plum:#D7B4E6;--ink:#F3ECF7;--muted:#B5A9C0;--line:#3C2F49}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:600 1.25rem var(--serif);color:var(--plum);text-decoration:none}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--plum)}
+.hero{text-align:center;padding:56px 0 40px}
+.hero h1{font:600 clamp(2.4rem,7vw,4.4rem)/1.05 var(--serif);color:var(--plum);margin:0 0 14px;letter-spacing:-.01em}
+.hero p.lead{font:500 clamp(1.15rem,3vw,1.5rem)/1.4 var(--serif);color:var(--muted);margin:0 auto 28px;max-width:30ch}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--plum);transition:transform .15s}
+.btn.main{background:var(--plum);color:var(--bg)}
+.btn.alt{color:var(--plum)}
+.btn:hover{transform:translateY(-2px)}
+.voices{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:44px;height:90px}
+.voices span{width:10px;border-radius:6px;background:var(--lilac);animation:wave 1.6s ease-in-out infinite}
+.voices span:nth-child(odd){background:var(--plum)}
+@keyframes wave{0%,100%{height:16px}50%{height:var(--h,70px)}}
+@media (prefers-reduced-motion:reduce){.voices span{animation:none;height:var(--h,40px)}.btn,html{transition:none;scroll-behavior:auto}}
+.car{position:relative;border-radius:28px;overflow:hidden;margin-top:8px;aspect-ratio:16/7;min-height:230px;background:var(--mist)}
+.slide{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.slide figcaption{position:relative;font:600 clamp(1.4rem,4.5vw,2.6rem)/1.2 var(--serif);color:#fff;max-width:20ch;text-shadow:0 2px 14px rgba(60,25,80,.45)}
+.car .nav{position:absolute;inset:50% 10px auto;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.car .nav button{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#4B2A5A;font-size:1.3rem;cursor:pointer}
+.car .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:8px}
+.car .dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
+.car .dots button[aria-current=true]{background:#fff;width:26px;border-radius:6px}
+.car .dots .pp{width:auto;height:auto;background:none;color:#fff;font-size:.95rem;margin-left:8px;border-radius:0}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.banner{background:var(--mist);border-radius:28px;padding:34px 24px;text-align:center;margin:20px 0 28px}
+.banner h2{font:600 clamp(1.6rem,4vw,2.2rem) var(--serif);color:var(--plum);margin:0 0 8px}
+.banner p{margin:0 auto;max-width:48ch;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center;text-decoration:none;transition:border-color .2s}
+.card:hover{border-color:var(--plum)}
+.card svg{width:38px;height:38px;stroke:var(--plum);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font:600 1.2rem var(--serif);margin:12px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+section{padding:56px 0 8px}
+h2.sec{font:600 clamp(1.7rem,4vw,2.3rem) var(--serif);color:var(--plum);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:60ch}
+.stories{display:grid;gap:14px}
+details{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px 22px}
+details[open]{border-color:var(--lilac)}
+summary{cursor:pointer;font:600 1.15rem var(--serif);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--plum);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 4px;max-width:68ch}
+.who{color:var(--muted);font-size:.92rem}
+.note{font-size:.9rem;color:var(--muted);margin-top:14px}
+form{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:16px;max-width:680px}
+label{font-weight:600;display:grid;gap:6px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:150px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+button.btn{cursor:pointer;font:600 1rem var(--sans);justify-self:start}
+
+.mail{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:26px;max-width:680px}
+#ok{display:none;background:var(--mist);border-radius:18px;padding:20px 22px;max-width:680px}
+#ok h3{font:600 1.3rem var(--serif);margin:0 0 4px;color:var(--plum)}
+.mail h3{font:600 1.3rem var(--serif);margin:0 0 8px;color:var(--plum)}
+.mail ol{margin:0 0 12px;padding-left:22px}.mail li{margin-bottom:6px}
+.mail .btn{margin-top:12px}
+.help{background:var(--plum);color:var(--bg);border-radius:28px;padding:32px 26px}
+.help h3{font:600 1.5rem var(--serif);margin:0 0 8px}
+.help p{margin:0 0 8px;max-width:62ch}
+.help strong{font-size:1.15rem}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.refl article{background:var(--mist);border-radius:20px;padding:22px}
+.refl h3{font:600 1.15rem var(--serif);margin:0 0 6px;color:var(--plum)}
+.refl p{margin:0;color:var(--muted);font-size:.98rem}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 36px;text-align:center;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#inicio">Voces que sanan</a>
+  <nav aria-label="Principal"><a href="#historias">Leer historias</a><a href="#compartir">Compartir mi historia</a><a href="#orientacion">Encuentra orientación</a><a href="#reflexiona">Reflexiona</a></nav>
+</header>
+
+<main id="inicio">
+  <div class="car" role="region" aria-roledescription="carrusel" aria-label="Imágenes destacadas">
+    <!-- Para usar tus propias fotos: agrega dentro de cada <figure> una etiqueta <img src="..." alt="..."> antes del <figcaption>. -->
+    <figure class="slide on"><svg class="bg" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E5BA3"/><stop offset="1" stop-color="#C9A6D8"/></linearGradient></defs><rect width="800" height="350" fill="url(#g1)"/><circle cx="130" cy="290" r="150" fill="#fff" opacity=".12"/><circle cx="700" cy="60" r="110" fill="#fff" opacity=".14"/></svg><figcaption>Tu historia merece ser escuchada</figcaption></figure>
+    <figure class="slide"><svg class="bg" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B3F7D"/><stop offset="1" stop-color="#B48CC6"/></linearGradient></defs><rect width="800" height="350" fill="url(#g2)"/><circle cx="650" cy="290" r="140" fill="#fff" opacity=".12"/><circle cx="90" cy="70" r="90" fill="#fff" opacity=".14"/></svg><figcaption>Hablar también es cuidarse</figcaption></figure>
+    <figure class="slide"><svg class="bg" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7A4E8F"/><stop offset="1" stop-color="#D7B4E6"/></linearGradient></defs><rect width="800" height="350" fill="url(#g3)"/><circle cx="400" cy="380" r="200" fill="#fff" opacity=".12"/><circle cx="720" cy="90" r="70" fill="#fff" opacity=".15"/></svg><figcaption>No estás solo</figcaption></figure>
+    <figure class="slide"><svg class="bg" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E3A6E"/><stop offset="1" stop-color="#A97FBC"/></linearGradient></defs><rect width="800" height="350" fill="url(#g4)"/><circle cx="160" cy="60" r="120" fill="#fff" opacity=".12"/><circle cx="620" cy="310" r="120" fill="#fff" opacity=".14"/></svg><figcaption>Cada voz cuenta</figcaption></figure>
+    <div class="nav"><button type="button" id="prev" aria-label="Imagen anterior">‹</button><button type="button" id="next" aria-label="Imagen siguiente">›</button></div>
+    <div class="dots" id="dots"><button type="button" class="pp" id="pp" aria-label="Pausar carrusel">Pausar</button></div>
+  </div>
+  <div class="hero">
+    <h1>Voces que sanan</h1>
+    <p class="lead">Tu historia merece ser escuchada.</p>
+    <div class="btns"><a class="btn main" href="#historias">Leer historias</a><a class="btn alt" href="#compartir">Compartir mi historia</a></div>
+    <div class="voices" aria-hidden="true"><span style="--h:50px"></span><span style="--h:80px"></span><span style="--h:36px"></span><span style="--h:70px"></span><span style="--h:90px"></span><span style="--h:44px"></span><span style="--h:76px"></span><span style="--h:56px"></span><span style="--h:34px"></span></div>
+  </div>
+
+  <div class="banner">
+    <h2>Historias reales, voces anónimas</h2>
+    <p>Un espacio para compartir experiencias, generar conciencia y encontrar orientación.</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="#historias"><svg viewBox="0 0 24 24"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.500-2 10-.5V19c-2.500-1.500-6-1.500-10 .5-4-2-7.500-2-10-.5z"/><path d="M12 6v13.500"/></svg><h3>Leer historias</h3><p>Conoce experiencias compartidas.</p></a>
+    <a class="card" href="#compartir"><svg viewBox="0 0 24 24"><path d="M21 12c0 4-4 7-9 7-1.200 0-2.300-.2-3.300-.5L4 20l1.300-3.800C3.900 14.900 3 13.500 3 12c0-4 4-7 9-7s9 3 9 7z"/></svg><h3>Compartir mi historia</h3><p>Envía tu experiencia de forma confidencial.</p></a>
+    <a class="card" href="#orientacion"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z"/><path d="M8.500 12.500l2 2 4-4"/></svg><h3>Encuentra orientación</h3><p>Conoce dónde puedes buscar ayuda.</p></a>
+    <a class="card" href="#reflexiona"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 6a4.500 4.500 0 0 1 8 3.500C20 15.200 12 20 12 20z"/></svg><h3>Reflexiona</h3><p>Información sobre salud emocional.</p></a>
+  </div>
+
+  <section id="historias">
+    <h2 class="sec">Leer historias</h2>
+    <p class="sub">Cada relato se publica sin nombre y sin datos que identifiquen a la persona. Toca una historia para leerla.</p>
+    <div class="stories">
+      <details><summary>Aprendí a pedir ayuda</summary><p>Durante meses pensé que lo mío era cansancio. Un día se lo conté a una amiga y me di cuenta de que no tenía que cargar con todo sola. Hablar fue el primer paso; buscar a un profesional fue el segundo.</p><p class="who">Anónimo · estudiante universitaria</p></details>
+      <details><summary>Lo que no decía en voz alta</summary><p>Sonreía en clases y llegaba a casa sin energía. Escribir lo que sentía, aunque nadie lo leyera, me ayudó a ponerle nombre. Hoy converso más con mi familia y ya no me siento tan lejos de ellos.</p><p class="who">Anónimo · joven de 20 años</p></details>
+      <details><summary>No estás solo</summary><p>Creí que nadie más pasaba por lo mismo. Al escuchar otras experiencias entendí que sentirse mal no es una debilidad. Está bien detenerse, descansar y pedir apoyo.</p><p class="who">Anónimo · trabajador</p></details>
+    </div>
+    <p class="note">Historias de ejemplo para esta presentación. Las historias reales se publicarán solo después de ser revisadas.</p>
+  </section>
+
+  <section id="compartir">
+    <h2 class="sec">Compartir mi historia</h2>
+    <p class="sub">Cuenta lo que quieras contar. Tu historia llega por correo a nuestro equipo; tu nombre y tu contacto son opcionales.</p>
+    <form id="f">
+      <label for="t">Título de tu historia<input id="t" maxlength="80" required placeholder="Por ejemplo: Lo que aprendí este año"></label>
+      <label for="c">Tema de tu historia<input id="c" maxlength="80" placeholder="Escríbelo con tus propias palabras"></label>
+      <label for="h">Tu historia<textarea id="h" required placeholder="Escribe aquí con libertad."></textarea></label>
+      <label class="check" for="anon"><input type="checkbox" id="anon" checked><span>Prefiero enviar mi historia de forma anónima.</span></label>
+      <label for="n">Tu nombre (opcional)<input id="n" maxlength="60" autocomplete="name" placeholder="Solo si quieres que aparezca" disabled></label>
+      <label for="k">Correo o teléfono de contacto (opcional)<input id="k" maxlength="80" autocomplete="email" placeholder="Solo si quieres que te respondamos"><span class="note" style="margin:0">Tu contacto nunca se publica.</span></label>
+      <label class="check" for="a"><input type="checkbox" id="a" required><span>Entiendo que mi historia se publicará sin nombres de otras personas ni lugares que puedan identificarlas.</span></label>
+      <button class="btn main" type="submit" id="send">Enviar mi historia</button>
+    </form>
+    <div id="ok" role="status" tabindex="-1"><h3>Gracias por compartir</h3><p id="okmsg"></p></div>
+  </section>
+
+  <section id="orientacion">
+    <h2 class="sec">Encuentra orientación</h2>
+    <p class="sub">Compartir ayuda, pero no reemplaza la atención de un profesional.</p>
+    <div class="help">
+      <h3>Si necesitas hablar con alguien ahora</h3>
+      <p>En Perú puedes llamar gratis a la <strong>Línea 113 del Minsa, opción 5</strong>, para orientación en salud mental.</p>
+      <p>Si estás en peligro inmediato, llama al <strong>105</strong> (Policía) o acude al establecimiento de salud más cercano. También puedes hablar con el servicio de psicología de tu universidad o con una persona de confianza.</p>
+    </div>
+  </section>
+
+  <section id="reflexiona">
+    <h2 class="sec">Reflexiona</h2>
+    <p class="sub">Ideas breves para cuidar tu salud emocional.</p>
+    <div class="refl">
+      <article><h3>Poner nombre a lo que sientes</h3><p>Decir «estoy agotado» o «tengo miedo» reduce la sensación de confusión y facilita pedir apoyo.</p></article>
+      <article><h3>Descansar no es rendirse</h3><p>Dormir, comer a tus horas y desconectarte un rato también son parte de rendir bien.</p></article>
+      <article><h3>Hablar con alguien de confianza</h3><p>No hace falta tener las palabras perfectas. Empezar con «necesito contarte algo» es suficiente.</p></article>
+      <article><h3>Buscar apoyo profesional</h3><p>Un psicólogo puede ayudarte cuando el malestar dura semanas o afecta tu día a día.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>Voces que sanan · Ejemplo conceptual de la página principal.</footer>
+</div>
+<script>
+(function(){
+  var INTERVAL=5000; // tiempo entre imágenes, en milisegundos
+  var car=document.querySelector('.car'),slides=car.querySelectorAll('.slide'),dots=document.getElementById('dots'),pp=document.getElementById('pp');
+  var i=0,timer=null,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,btns=[];
+  slides.forEach(function(s,n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir a la imagen '+(n+1));b.onclick=function(){go(n)};dots.insertBefore(b,pp);btns.push(b)});
+  function go(n){i=(n+slides.length)%slides.length;slides.forEach(function(s,k){s.classList.toggle('on',k===i)});btns.forEach(function(b,k){b.setAttribute('aria-current',k===i)});restart()}
+  function restart(){clearInterval(timer);if(!paused)timer=setInterval(function(){go(i+1)},INTERVAL)}
+  function setPaused(p){paused=p;pp.textContent=p?'Reproducir':'Pausar';pp.setAttribute('aria-label',p?'Reproducir carrusel':'Pausar carrusel');restart()}
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  pp.onclick=function(){setPaused(!paused)};
+  car.addEventListener('mouseenter',function(){clearInterval(timer)});
+  car.addEventListener('mouseleave',restart);
+  setPaused(paused);go(0);
+})();
+var EMAIL_DESTINO='correo@ejemplo.com'; // cambia aquí el correo que recibirá las historias
+var anon=document.getElementById('anon'),nom=document.getElementById('n'),f=document.getElementById('f');
+anon.addEventListener('change',function(){nom.disabled=anon.checked;if(anon.checked)nom.value='';else nom.focus()});
+function v(id){return document.getElementById(id).value.trim()}
+function mostrar(msg){f.style.display='none';document.getElementById('okmsg').textContent=msg;var ok=document.getElementById('ok');ok.style.display='block';ok.focus();ok.scrollIntoView({block:'center'})}
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={'Título':v('t'),'Tema':v('c')||'No indicado','Nombre':(anon.checked||!v('n'))?'Anónimo':v('n'),'Contacto':v('k')||'No indicado','Historia':v('h')};
+  function abrirCorreo(){
+    var cuerpo=Object.keys(d).map(function(k){return k+': '+d[k]}).join('\n\n');
+    window.location.href='mailto:'+EMAIL_DESTINO+'?subject='+encodeURIComponent('Historia para Voces que sanan')+'&body='+encodeURIComponent(cuerpo);
+    mostrar('Se abrió tu aplicación de correo con tu historia. Solo falta presionar enviar.');
+  }
+  if(EMAIL_DESTINO==='correo@ejemplo.com'){abrirCorreo();return}
+  var b=document.getElementById('send');b.disabled=true;b.textContent='Enviando…';
+  d._subject='Historia para Voces que sanan';d._template='table';
+  fetch('https://formsubmit.co/ajax/'+EMAIL_DESTINO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){if(!r.ok)throw new Error('x');mostrar('Tu historia fue enviada. Gracias por compartir, tu voz importa.')})
+    .catch(function(){b.disabled=false;b.textContent='Enviar mi historia';abrirCorreo()});
+});
+</script>
+</body>
+</html>
